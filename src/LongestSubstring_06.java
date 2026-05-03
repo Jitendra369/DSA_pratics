@@ -3,9 +3,29 @@ import java.util.Set;
 
 public class LongestSubstring_06 {
     public static void main(String[] args) {
-        String input = "abcabcbbabccca";
-        findLongestSubstring(input);
+        String input = "geeksforgeeks";
+        int longestSubstring = findLongestSubstringUsingMap(input);
+        System.out.println("longest substring length "+ longestSubstring);
 
+    }
+
+    private static int findLongestSubstringUsingMap(String input){
+        Set<Character> set = new HashSet<>();
+        int start = 0;
+        int end = 0;
+        int max = 0;
+
+        while (end < input.length()){
+            if (!set.contains(input.charAt(end))){
+                set.add(input.charAt(end));
+                max = Math.max(max, end - start + 1);
+                end++;
+            }else{
+                set.remove(input.charAt(end));
+                start++;
+            }
+        }
+        return max;
     }
 
     private static int findLongestSubstring(String input) {
@@ -13,24 +33,21 @@ public class LongestSubstring_06 {
             return input.length();
         }
 
-        int res = 0;
-        boolean[] vis = new boolean[26];
+        int res = 0; // store max length so far
+//        vis[c] → tells if character c is already in the current window
+        boolean[] vis = new boolean[256];
+        int start = 0;
+        int end = 0;
 
-        //left , right pointer
-        int left = 0;
-        int  right = 0;
-        while (right < input.length()){
-            while (vis[input.charAt(right) - 'a'] == true){
-                vis[input.charAt(left) - 'a']=false;
-                left++;
+        while (end < input.length()) { // We expand the window by moving right
+            while (vis[input.charAt(end)]) {
+                vis[input.charAt(start)] = false;
+                start++;
             }
-
-            vis[input.charAt(right) - 'a'] = true;
-
-            res = Math.max(res, (right + left + 1));
-            right++;
+            vis[input.charAt(end)] = true;
+            res = Math.max(res, end - start + 1);
+            end++;
         }
-
-        return -1;
+        return res;
     }
 }

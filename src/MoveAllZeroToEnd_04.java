@@ -11,31 +11,31 @@ public class MoveAllZeroToEnd_04 {
     }
 
     private static void moveAllZeroToEndOptiomizeV1(int[] arr) {
-        int i =0;
+        int i = 0;
         for (int j = 0; j < arr.length; j++) {
-            if (arr[j]!=0){
+            if (arr[j] != 0) {
                 arr[i++] = arr[j];
             }
         }
-        while (i < arr.length){
-            arr[i++]= 0;
+        while (i < arr.length) {
+            arr[i++] = 0;
         }
     }
 
     private static void moveAllZeroToEnd(int[] arr) {
-        if (arr.length == 0){
+        if (arr.length == 0) {
             return;
         }
 
         int i = 0;
         int j = 0;
-        while(j < arr.length){
-            if (arr[i] > 0 && arr[j]> 0){
+        while (j < arr.length) {
+            if (arr[i] > 0 && arr[j] > 0) {
                 i++;
                 j++;
-            } else if (arr[i]==0 && arr[j]==0) {
+            } else if (arr[i] == 0 && arr[j] == 0) {
                 j++;
-            } else if (arr[i]==0 && arr[j] > 0) {
+            } else if (arr[i] == 0 && arr[j] > 0) {
                 //swap logic
                 int temp = arr[i];
                 arr[i] = arr[j];
